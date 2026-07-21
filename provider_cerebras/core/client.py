@@ -1,5 +1,3 @@
-"""Cerebras HTTP 客户端——同步 SDK 通过 ThreadPoolExecutor 桥接异步"""
-
 from __future__ import annotations
 
 import asyncio
@@ -50,7 +48,7 @@ class CerebrasClient:
         self._session = session
         from ..accounts import API_KEYS
 
-        self._api_keys = list(API_KEYS)
+        self._api_keys = load_plugin_api_keys(_PLUGIN_DIR, API_KEYS)
         # 创建线程池（同步 SDK 需要）
         self._executor = ThreadPoolExecutor(
             max_workers=max(len(self._api_keys), 4),
